@@ -362,9 +362,11 @@ function drawBg() {
   g.addColorStop(1, COL.moss);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-  // (till höger om Kottens hörn, 80 × 80 uppe till vänster)
+  // uppe till höger, där rubriken inte står (Kottens hörn 80 × 80 uppe till vänster);
+  // i stående spel står Kotten uppe till höger, då hamnar solen till vänster
   const sunR = Math.min(W, H) * 0.055;
-  el(Math.max(W * 0.10, 84 + sunR), H * 0.09, sunR, sunR, 'rgba(255,231,150,.75)');
+  const solV = L.portrait && G.screen === 'spel';
+  el(solV ? Math.max(W * 0.10, 84 + sunR) : W - Math.max(W * 0.10, 16 + sunR), H * 0.09, sunR, sunR, 'rgba(255,231,150,.75)');
 
   ctx.fillStyle = '#c2e0ae';
   ctx.beginPath();
